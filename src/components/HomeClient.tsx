@@ -1,12 +1,14 @@
+'use client'
+
 import { useEffect, useState, type SubmitEvent } from 'react'
-import { echo, ping } from './api/backend'
-import './App.css'
+import { echo, ping } from '@/api/backend'
+import './HomeClient.css'
 
 function toErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : '请求失败'
 }
 
-function App() {
+export default function HomeClient() {
   const [pingResult, setPingResult] = useState('加载中...')
   const [message, setMessage] = useState('')
   const [echoResult, setEchoResult] = useState('')
@@ -71,5 +73,3 @@ function App() {
     </main>
   )
 }
-
-export default App

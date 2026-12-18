@@ -1,32 +1,35 @@
-# React + TypeScript + Vite
+# frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+基于 **Next.js 16.5.3（App Router）+ React 19 + TypeScript 7 + pnpm** 的前端工程，用于与 Spring Boot 后端联调。
 
-Currently, two official plugins are available:
+## 常用命令
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+pnpm install          # 安装依赖
+pnpm dev              # 启动开发服务器（http://localhost:3000）
+pnpm test             # 运行 Vitest 测试
+pnpm typecheck        # TypeScript 类型检查
+pnpm lint             # oxlint
+pnpm build            # 生产构建（生成 .next/）
+pnpm start            # 启动生产构建服务
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## 开发代理
+
+`next.config.ts` 将 `/api/:path*` 代理到 `http://localhost:8080/api/:path*`，因此开发期页面内 `fetch('/api/v1/ping')` 会直接转发到本地后端，无需额外 CORS 配置。
+
+如前后端不同源部署，可设置环境变量（构建期注入浏览器）：
+
+```text
+NEXT_PUBLIC_API_BASE_URL=https://api.example.com
+```
+
+## 目录结构
+
+```text
+src/
+├── app/                  # App Router：layout.tsx、page.tsx、globals.css
+├── components/           # HomeClient.tsx 联调示例组件与测试
+├── api/                  # client.ts（ApiResponse 解析）与 backend.ts（ping / echo）
+└── test/setup.ts
+```

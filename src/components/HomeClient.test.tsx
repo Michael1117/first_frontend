@@ -1,15 +1,15 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import App from './App'
-import { echo, ping } from './api/backend'
+import HomeClient from './HomeClient'
+import { echo, ping } from '@/api/backend'
 
-vi.mock('./api/backend', () => ({
+vi.mock('@/api/backend', () => ({
   ping: vi.fn(),
   echo: vi.fn(),
 }))
 
-describe('App', () => {
+describe('HomeClient', () => {
   beforeEach(() => {
     vi.mocked(ping).mockReset()
     vi.mocked(echo).mockReset()
@@ -18,7 +18,7 @@ describe('App', () => {
   it('loads and shows the ping result', async () => {
     vi.mocked(ping).mockResolvedValue('pong')
 
-    render(<App />)
+    render(<HomeClient />)
 
     expect(await screen.findByText('pong')).toBeInTheDocument()
   })
@@ -26,7 +26,7 @@ describe('App', () => {
   it('shows an error when ping fails', async () => {
     vi.mocked(ping).mockRejectedValue(new Error('服务不可用'))
 
-    render(<App />)
+    render(<HomeClient />)
 
     expect(await screen.findByText('服务不可用')).toBeInTheDocument()
   })
@@ -36,7 +36,7 @@ describe('App', () => {
     vi.mocked(ping).mockResolvedValue('pong')
     vi.mocked(echo).mockResolvedValue('hello')
 
-    render(<App />)
+    render(<HomeClient />)
 
     const input = await screen.findByLabelText('消息内容')
     await user.type(input, 'hello')
@@ -51,7 +51,7 @@ describe('App', () => {
     vi.mocked(ping).mockResolvedValue('pong')
     vi.mocked(echo).mockRejectedValue(new Error('参数校验失败'))
 
-    render(<App />)
+    render(<HomeClient />)
 
     const input = await screen.findByLabelText('消息内容')
     await user.type(input, 'hello')
